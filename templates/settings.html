@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Settings - ClimaCare{% endblock %}
+{% block content %}
+<div class="app-container">
+    <div class="sidebar">
+        <div class="sidebar-header"><i class="fas fa-leaf"></i> ClimaCare</div>
+        <div class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('aim') }}"><i class="fas fa-bullseye"></i> Aim</a>
+            <a href="{{ url_for('about') }}"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="{{ url_for('contact') }}"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="{{ url_for('feedback') }}"><i class="fas fa-comment-dots"></i> Feedback</a>
+            <a href="{{ url_for('faq') }}"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="{{ url_for('settings') }}" style="border-left: 4px solid var(--primary); background: rgba(74, 144, 226, 0.1);"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="page-header">
+            <h1 style="margin:0;"><i class="fas fa-cog"></i> Account Settings</h1>
+        </div>
+        <div class="page-body">
+            <div class="glass-card" style="margin-top: -30px; max-width:800px; margin-left:auto; margin-right:auto;">
+                <h3>User Profile</h3>
+                <form action="#" method="get" onsubmit="alert('Profile updated (demo)!'); return false;">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="{{ user.name }}">
+                        </div>
+                        <div class="form-group">
+                            <label>Default Location</label>
+                            <input type="text" value="{{ user.location }}">
+                        </div>
+                    </div>
+                    <hr style="margin:20px 0; border:0; border-top:1px solid #eee;">
+                    <h3>Health Data</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                        <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" {% if health.heart_risk %}checked{% endif %}> Heart Risk</label>
+                        <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" {% if health.asthma %}checked{% endif %}> Asthma</label>
+                        <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" {% if health.hypertension %}checked{% endif %}> Hypertension</label>
+                        <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" {% if health.migraine %}checked{% endif %}> Migraine</label>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:200px;">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

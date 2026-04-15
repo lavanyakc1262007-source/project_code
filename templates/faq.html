@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}FAQ - ClimaCare{% endblock %}
+{% block content %}
+<div class="app-container">
+    <div class="sidebar">
+        <div class="sidebar-header"><i class="fas fa-leaf"></i> ClimaCare</div>
+        <div class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('aim') }}"><i class="fas fa-bullseye"></i> Aim</a>
+            <a href="{{ url_for('about') }}"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="{{ url_for('contact') }}"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="{{ url_for('feedback') }}"><i class="fas fa-comment-dots"></i> Feedback</a>
+            <a href="{{ url_for('faq') }}" style="border-left: 4px solid var(--primary); background: rgba(74, 144, 226, 0.1);"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="{{ url_for('settings') }}"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+    </div>
+    <div class="main-content">
+        <!-- Topbar (Consistent with dashboard) -->
+        <div class="topbar">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button onclick="toggleSidebar()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--text-main);"><i class="fas fa-bars"></i></button>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:20px;">
+                <div class="profile-btn" onclick="toggleProfileDetails()" style="display:none;"></div>
+                <a href="{{ url_for('logout') }}" class="logout-btn-top" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <div class="page-header">
+            <h1 style="margin:0;"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h1>
+        </div>
+        <div class="page-body">
+            <div class="glass-card" style="margin-top: -30px;">
+                <h3>Q: How accurate is the prediction tool?</h3>
+                <p>Our model incorporates a Hybrid Machine Learning algorithm overlaid with clinical Rule-Based logic achieving ~90% synthetically validated accuracy in highlighting risk.</p>
+                <hr>
+                <h3>Q: Where do you get the weather data?</h3>
+                <p>We use the highly reliable OpenWeatherMap API which provides real-time ambient metrics relative to your provided coordinates.</p>
+                <hr>
+                <h3>Q: How safe is my health data?</h3>
+                <p>Your health profiles are kept isolated in the database and linked via anonymous indices.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}About Us - ClimaCare{% endblock %}
+{% block content %}
+<div class="app-container">
+    <div class="sidebar">
+        <!-- Sidebar same as aim -->
+        <div class="sidebar-header"><i class="fas fa-leaf"></i> ClimaCare</div>
+        <div class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('aim') }}"><i class="fas fa-bullseye"></i> Aim</a>
+            <a href="{{ url_for('about') }}" style="border-left: 4px solid var(--primary); background: rgba(74, 144, 226, 0.1);"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="{{ url_for('contact') }}"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="{{ url_for('feedback') }}"><i class="fas fa-comment-dots"></i> Feedback</a>
+            <a href="{{ url_for('faq') }}"><i class="fas fa-question-circle"></i> FAQ</a>
+        </div>
+    </div>
+    <div class="main-content">
+        <!-- Topbar (Consistent with dashboard) -->
+        <div class="topbar">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button onclick="toggleSidebar()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--text-main);"><i class="fas fa-bars"></i></button>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:20px;">
+                <div class="profile-btn" onclick="toggleProfileDetails()" style="display:none;"></div>
+                <a href="{{ url_for('logout') }}" class="logout-btn-top" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <div class="page-header">
+            <h1 style="margin:0;"><i class="fas fa-info-circle"></i> About ClimaCare</h1>
+            <p>Your Intelligent Hub for Climate and Healthcare integration</p>
+        </div>
+        <div class="page-body">
+            <div class="glass-card" style="margin-top: -30px; margin-bottom: 20px;">
+                <p style="font-size:1.1rem; line-height:1.6;">ClimaCare was developed with a single vision: empower individuals sensitive to climate changes with preemptive knowledge.</p>
+                <div style="display:flex; gap:20px; margin-top:20px;">
+                    <div style="flex:1;">
+                         <p style="line-height:1.6;">Our hybrid machine learning model was trained using large datasets corresponding to the effects of extreme temperatures, humidity, and barometric pressure on chronic health conditions such as Asthma, Heart Disease, and Diabetes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div class="glass-card" style="margin: 0;">
+                    <h3 style="margin-top: 0; color: var(--primary);"><i class="fas fa-eye"></i> Mission & Vision</h3>
+                    <p><strong>Mission:</strong> To provide accessible, fast, and personalized health recommendations based on localized weather variations.</p>
+                    <p><strong>Vision:</strong> To create a safer environment where users are protected from extreme climate patterns before experiencing adverse health effects.</p>
+                </div>
+                
+                <div class="glass-card" style="margin: 0;">
+                    <h3 style="margin-top: 0; color: var(--primary);"><i class="fas fa-star"></i> Key Features</h3>
+                    <ul style="padding-left: 20px; margin-bottom: 0;">
+                        <li>Real-time weather tracking & analysis</li>
+                        <li>Intelligent health risk predictions</li>
+                        <li>Personalized preventive suggestions</li>
+                        <li>Interactive, context-aware chatbot</li>
+                    </ul>
+                </div>
+            </div>
+
+
+
+            <div class="glass-card" style="text-align: center;">
+                <h3 style="margin-top: 0; color: var(--primary);"><i class="fas fa-headset"></i> Contact / Support</h3>
+                <p>Have any questions, feedback, or require technical support? We'd love to hear from you.</p>
+                <a href="{{ url_for('contact') }}" style="display: inline-block; background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; margin-top: 10px; font-weight: bold;"><i class="fas fa-envelope"></i> Send us a message</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - ClimaCare{% endblock %}
+
+{% block content %}
+<div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-leaf"></i> ClimaCare
+        </div>
+        <div class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" style="border-left: 4px solid var(--primary); background: rgba(74, 144, 226, 0.1);"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('aim') }}"><i class="fas fa-bullseye"></i> Aim</a>
+            <a href="{{ url_for('about') }}"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="{{ url_for('contact') }}"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="{{ url_for('feedback') }}"><i class="fas fa-comment-dots"></i> Feedback</a>
+            <a href="{{ url_for('faq') }}"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="{{ url_for('settings') }}"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button onclick="toggleSidebar()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--text-main);"><i class="fas fa-bars"></i></button>
+                <div style="font-weight:bold; color:var(--primary); font-size:1.1rem; display:none;" id="topbarBrand">ClimaCare</div>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:20px;">
+                <div class="profile-btn" onclick="toggleProfileDetails()">
+                    <i class="fas fa-user-circle" style="font-size: 1.3rem; color: var(--primary);"></i>
+                    {{ user.name }}
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-btn-top" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+            
+            <!-- Hidden Profile Modal inline -->
+            <div id="profileModal" class="glass-card" style="display:none; position:absolute; top: 70px; right: 2rem; width: 300px; z-index: 100;">
+                <h3 style="margin-top:0;">Profile Details</h3>
+                <p><strong>Age:</strong> {{ user.age }}</p>
+                <p><strong>Location:</strong> <span id="userLocation">{{ user.location }}</span></p>
+                <hr>
+                <p><strong>Health Conditions:</strong></p>
+                <ul style="padding-left: 20px; font-size:0.9rem;">
+                    {% if health.heart_risk %}<li>Heart Disease</li>{% endif %}
+                    {% if health.asthma %}<li>Asthma</li>{% endif %}
+                    {% if health.anemia %}<li>Anemia</li>{% endif %}
+                    {% if health.diabetes %}<li>Diabetes</li>{% endif %}
+                    {% if health.hypertension %}<li>Hypertension</li>{% endif %}
+                    {% if health.migraine %}<li>Migraine</li>{% endif %}
+                    {% if health.skin_sensitivity %}<li>Skin Sensitivity</li>{% endif %}
+                    {% if health.other_diseases %}<li>Other: {{ health.other_diseases }}</li>{% endif %}
+                    {% if not health.heart_risk and not health.asthma and not health.anemia and not health.diabetes and not health.other_diseases %}
+                    <li>None reported</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-grid">
+            <div class="col-8 glass-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2><i class="fas fa-cloud-sun"></i> Current Weather (<span id="currentLocDisplay">{{ user.location }}</span>)</h2>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="manualLocation" placeholder="Enter city..." style="padding:5px 10px; border-radius:20px; border:1px solid #ddd; outline:none; width:120px;">
+                        <button onclick="checkResult(true)" title="Search Location" style="background:var(--primary); color:white; border:none; border-radius:15px; padding:5px 10px; cursor:pointer;"><i class="fas fa-search"></i></button>
+                        <button onclick="resetLocation()" title="Reset to Default" style="background:#6c757d; color:white; border:none; border-radius:15px; padding:5px 10px; cursor:pointer;"><i class="fas fa-redo"></i></button>
+                    </div>
+                </div>
+                <div id="alertBanner" style="display:none; background:rgba(255,90,95,0.1); border-left:4px solid var(--danger); padding:10px; margin-top:10px; border-radius:5px;"></div>
+                <div class="weather-stats" id="weatherStatsBox">
+                    <p style="color:var(--text-muted); font-style:italic;">Click "Check Result" to fetch latest weather and risk prediction.</p>
+                </div>
+            </div>
+
+            <div class="col-4 glass-card predict-section">
+                <h2>Health Prediction</h2>
+                <p style="margin-bottom: 2rem; color:var(--text-muted);">Calculate your personalized risk factor using real-time weather and your health profile.</p>
+                <button class="predict-btn" onclick="checkResult()"><i class="fas fa-stethoscope"></i> Check Result</button>
+                <div class="spinner" id="predictLoader" style="display:none; margin-top:1rem;">
+                    <i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--primary);"></i>
+                </div>
+            </div>
+            
+            <!-- Result Area -->
+            <div class="col-12 glass-card result-box risk-Medium" id="resultBox">
+                <div style="display: flex; align-items:center; gap: 2rem;">
+                    <div style="flex: 1;">
+                        <h2 style="margin-top:0;">Prediction Result</h2>
+                        <h1 id="rLevel" style="font-size: 2.5rem; margin:10px 0;">Medium</h1>
+                        <p style="font-size: 1.2rem; color:var(--text-muted);">Risk Percentage: <strong id="rPercent">--%</strong></p>
+                        <div style="background: rgba(255,255,255,0.8); padding:1rem; border-radius:8px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color:var(--warning);"></i> Suggestion:</strong>
+                            <p id="rSuggestion" style="margin:5px 0 0 0; font-size:1.1rem;"></p>
+                        </div>
+                        <button onclick="downloadReport()" class="btn-primary" style="margin-top:15px; width:auto; background:var(--primary-dark);"><i class="fas fa-file-download"></i> Download Tracking Report (CSV)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History and Chart -->
+            <div class="col-6 glass-card">
+                <h2><i class="fas fa-history"></i> Recent History</h2>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%; text-align:left; border-collapse: collapse; margin-top:1rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #eee;">
+                                <th style="padding:10px 5px;">Date</th>
+                                <th style="padding:10px 5px;">Risk Level</th>
+                                <th style="padding:10px 5px;">Temp &deg;C</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr><td colspan="3" style="text-align:center; padding:10px;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="col-6 glass-card">
+                <h2><i class="fas fa-chart-pie"></i> Risk Trend (Chart)</h2>
+                <div style="position: relative; height:250px; width:100%;">
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

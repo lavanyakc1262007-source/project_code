@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - ClimaCare{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="padding: 2rem 0;">
+    <div class="glass-card auth-box" style="max-width: 600px;">
+        <h2>ClimaCare Registration</h2>
+        {% if error %}
+        <div class="alert-danger">{{ error }}</div>
+        {% endif %}
+        <form method="POST">
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Full Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Email or Phone</label>
+                    <input type="text" name="email_or_phone" required>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Location (City Name)</label>
+                <input type="text" name="location" id="locationInput" required placeholder="E.g., London or auto-detect">
+                <button type="button" onclick="detectLocation()" style="background:none; border:none; color:var(--primary); cursor:pointer; margin-top:5px; font-size:0.9rem;"><i class="fas fa-location-crosshairs"></i> Auto-Detect Location</button>
+            </div>
+            
+            <hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+            <label style="font-weight: 600; margin-bottom: 10px; display: block; color: var(--primary);">Health Risk Factors (Check all that apply)</label>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px;">
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="heart_disease"> Heart Disease</label>
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="asthma"> Asthma</label>
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="anemia"> Anemia</label>
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="diabetes"> Diabetes</label>
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="hypertension"> Hypertension</label>
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="bronchitis"> Bronchitis</label>
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="migraine"> Migraine</label>
+                <label style="display:flex; align-items:center; gap:5px; font-weight:normal;"><input type="checkbox" name="skin_sensitivity"> Skin Sensitivity</label>
+            </div>
+            
+            <div class="form-group">
+                <label>Other Health Factors</label>
+                <input type="text" name="other_diseases" placeholder="Specify any other conditions">
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 10px;">Register Profile</button>
+        </form>
+        <p style="text-align: center; margin-top: 15px;">Already have an account? <a href="{{ url_for('login') }}" style="color: var(--primary);">Login</a></p>
+    </div>
+</div>
+
+<script>
+function detectLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(async (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const apiKey = 'f5a03fdb1604b986cae97c5f036e2817'; 
+            try {
+                const res = await fetch(`https://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lon}&limit=1&appid=${apiKey}`);
+                const data = await res.json();
+                if(data && data.length > 0) {
+                    document.getElementById('locationInput').value = data[0].name;
+                } else {
+                    alert("Could not detect city name from coordinates.");
+                }
+            } catch(e) {
+                alert("Location detection failed.");
+            }
+        }, (err) => {
+            alert("Geolocation permission denied or unavailable.");
+        });
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
+</script>
+{% endblock %}

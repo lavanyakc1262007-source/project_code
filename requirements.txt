@@ -1,0 +1,7 @@
+Flask
+mysql-connector-python
+scikit-learn
+requests
+pandas
+Werkzeug
+xgboost
